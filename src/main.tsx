@@ -6,6 +6,7 @@ import { bsc, bscTestnet } from "wagmi/chains";
 import { defineChain } from "viem";
 import { injected } from "wagmi/connectors";
 import App from "./App";
+import { getRpcUrl } from "./config";
 import "./style.css";
 
 const localhost = defineChain({
@@ -16,11 +17,12 @@ const localhost = defineChain({
   testnet: true
 });
 const chains = [bsc, bscTestnet, localhost] as const;
+const bscRpcUrl = getRpcUrl();
 const config = createConfig({
   chains,
   connectors: [injected()],
   transports: {
-    [bsc.id]: http(),
+    [bsc.id]: http(bscRpcUrl),
     [bscTestnet.id]: http(),
     [localhost.id]: http(import.meta.env.VITE_RPC_URL || "http://127.0.0.1:8545")
   }
