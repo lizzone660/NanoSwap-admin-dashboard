@@ -1,2 +1,22 @@
-import{erc20Abi,pairAbi,nanoLaunchpadAbi,nanoMMVaultAbi}from"./abi";
-export const ecosystemAbis={erc20:erc20Abi,pair:pairAbi,factory:[{type:"function",name:"getPair",stateMutability:"view",inputs:[{type:"address"},{type:"address"}],outputs:[{type:"address"}]}] as const,launchpad:nanoLaunchpadAbi,migration:[{type:"function",name:"marketReserveVault",stateMutability:"view",inputs:[],outputs:[{type:"address"}]}] as const,mmVault:nanoMMVaultAbi,v2Vault:[{type:"function",name:"totalAssets",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]}] as const};
+import { erc20Abi, pairAbi } from "./abi";
+import { NANO_TOKEN_ABI, NANO_MIGRATION_CONTROLLER_ABI, NANO_TREASURY_SPLITTER_ABI, TRI_DEX_ROUTER_ADAPTER_ABI, NANO_AGGREGATOR_ROUTER_ABI, NANO_LENS_ABI, NANO_BOT_ROUTER_ABI, NANO_REBATE_ASIA_HUB_ABI } from "./abi/v1";
+import { NANO_DEFI_V2_ABI, NANO_SOCIALFI_V2_ABI, NANO_COMMERCE_V2_ABI } from "./abi/v2";
+import { NANO_V3_SINGLETON_POOL_ABI, NANO_V3_YIELD_ENGINE_ABI, NANO_V3_DERIVATIVES_ABI, NANO_V3_YIELD_ADAPTER_ABI, NANO_V3_RECEIPT_TOKEN_ABI, NANO_V3_ABIS } from "./abi/v3";
+import { NANO_LAUNCHPAD_ABI, NANO_CURVE_TOKEN_ABI } from "./abi/launchpad";
+import { NANO_MM_VAULT_ABI, NANO_ARENA_STAKING_ABI, NANO_SMART_ORDERS_ABI, NANO_CREATOR_SUITE_ABI } from "./abi/ecosystem";
+import { NANO_BONDING_CURVE_ABI } from "./abi/bondingCurve";
+import { NANO_DEX_ROUTER_ABI, NANO_DEX_FACTORY_ABI, NANO_DEX_PAIR_ABI, ERC20_ABI } from "./abi/dex";
+
+export const ecosystemAbis = {
+  erc20: erc20Abi, pair: pairAbi, token: NANO_TOKEN_ABI,
+  treasury: NANO_TREASURY_SPLITTER_ABI, migration: NANO_MIGRATION_CONTROLLER_ABI,
+  dexRouter: NANO_DEX_ROUTER_ABI, factory: NANO_DEX_FACTORY_ABI, dexPair: NANO_DEX_PAIR_ABI,
+  launchpad: NANO_LAUNCHPAD_ABI, curveToken: NANO_CURVE_TOKEN_ABI, bondingCurve: NANO_BONDING_CURVE_ABI,
+  mmVault: NANO_MM_VAULT_ABI, arenaStaking: NANO_ARENA_STAKING_ABI,
+  smartOrders: NANO_SMART_ORDERS_ABI, creatorSuite: NANO_CREATOR_SUITE_ABI,
+  rebateHub: NANO_REBATE_ASIA_HUB_ABI, botRouter: NANO_BOT_ROUTER_ABI,
+  aggregator: NANO_AGGREGATOR_ROUTER_ABI, lens: NANO_LENS_ABI, triDexAdapter: TRI_DEX_ROUTER_ADAPTER_ABI,
+  v2: { defiVaults: NANO_DEFI_V2_ABI, socialFi: NANO_SOCIALFI_V2_ABI, commerceB2B: NANO_COMMERCE_V2_ABI },
+  v3: { singletonPool: NANO_V3_SINGLETON_POOL_ABI, yieldEngine: NANO_V3_YIELD_ENGINE_ABI, derivatives: NANO_V3_DERIVATIVES_ABI, yieldAdapter: NANO_V3_YIELD_ADAPTER_ABI, receiptToken: NANO_V3_RECEIPT_TOKEN_ABI, all: NANO_V3_ABIS },
+  rawErc20: ERC20_ABI,
+} as const;
