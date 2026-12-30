@@ -40,3 +40,21 @@ export const v3YieldAbi=[
  {type:"event",name:"GaslessExecuted",inputs:[{indexed:true,name:"user",type:"address"},{indexed:true,name:"relayer",type:"address"},{indexed:true,name:"target",type:"address"},{indexed:false,name:"nonce",type:"uint256"}]},
  {type:"event",name:"FeePaid",inputs:[{indexed:true,name:"source",type:"address"},{indexed:false,name:"amount",type:"uint256"}]}
 ] as const;
+
+export const nanoMMVaultAbi = [
+ {type:"function",name:"treasury",stateMutability:"view",inputs:[],outputs:[{type:"address"}]},
+ {type:"function",name:"nano",stateMutability:"view",inputs:[],outputs:[{type:"address"}]},
+ {type:"function",name:"keeperSigner",stateMutability:"view",inputs:[],outputs:[{type:"address"}]},
+ {type:"function",name:"keepers",stateMutability:"view",inputs:[{name:"keeper",type:"address"}],outputs:[{type:"bool"}]},
+ {type:"function",name:"tokenWbnbReserves",stateMutability:"view",inputs:[{name:"token",type:"address"}],outputs:[{type:"uint256"}]},
+ {type:"function",name:"tokenAssetReserves",stateMutability:"view",inputs:[{name:"token",type:"address"}],outputs:[{type:"uint256"}]},
+ {type:"function",name:"totalAllocatedWbnb",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"allocateTokenReserve",stateMutability:"nonpayable",inputs:[{name:"token",type:"address"},{name:"wbnbAmount",type:"uint256"}],outputs:[]},
+ {type:"function",name:"executeTokenHeartbeatOrArbitrage",stateMutability:"nonpayable",inputs:[{name:"token",type:"address"},{name:"buyRouter",type:"address"},{name:"sellRouter",type:"address"},{name:"wbnbIn",type:"uint256"},{name:"minProfitOut",type:"uint256"}],outputs:[{type:"uint256"}]}
+] as const;
+export const nanoLaunchpadAbi = [
+ {type:"function",name:"PROMO_COUNT",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"PROMO_MIN_INITIAL_BUY_USD_E8",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"minimumPromoDevBuyWei",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"migrationFeeUsdE8ForIndex",stateMutability:"pure",inputs:[{name:"index",type:"uint256"}],outputs:[{type:"uint256"}]}
+] as const;
