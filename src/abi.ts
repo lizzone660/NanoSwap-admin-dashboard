@@ -12,6 +12,9 @@ export const treasuryAbi = [
  {type:"function",name:"migrationController",stateMutability:"view",inputs:[],outputs:[{type:"address"}]},
  {type:"function",name:"autoSeedAccumulatorWbnb",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
  {type:"function",name:"autoSeedUsdE8",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"AUTO_SEED_BATCH_USD_E8",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"AUTO_SEED_CAP_USD_E8",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"event",name:"AutoSeedExecuted",inputs:[{indexed:true,name:"recipient",type:"address"},{indexed:false,name:"bnbAmount",type:"uint256"},{indexed:false,name:"cumulativeUsdE8",type:"uint256"},{indexed:false,name:"nanoOut",type:"uint256"}]},
  {type:"function",name:"claimDevRevenue",stateMutability:"nonpayable",inputs:[],outputs:[]},
  {type:"function",name:"checkAndSweep",stateMutability:"nonpayable",inputs:[],outputs:[]},
  {type:"event",name:"LedgerCredited",inputs:[{indexed:true,name:"source",type:"address"},{indexed:true,name:"asset",type:"address"},{indexed:false,name:"amount",type:"uint256"},{indexed:false,name:"wbnbReceived",type:"uint256"},{indexed:false,name:"devShare",type:"uint256"},{indexed:false,name:"ecosystemShare",type:"uint256"}]},
@@ -57,6 +60,11 @@ export const nanoMMVaultAbi = [
 ] as const;
 export const nanoLaunchpadAbi = [
  {type:"function",name:"PROMO_COUNT",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"MIN_DEV_BUY_USD_E8",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"minimumDevBuyWei",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"minimumPromoDevBuyWei",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
+ {type:"function",name:"createTokenWithDexSelection",stateMutability:"payable",inputs:[{type:"string"},{type:"string"},{type:"uint256"},{type:"uint16"},{type:"uint16"},{type:"uint16"},{type:"uint8"}],outputs:[{type:"address"},{type:"address"}]},
+ {type:"function",name:"createTokenForWithDexMask",stateMutability:"payable",inputs:[{type:"address"},{type:"string"},{type:"string"},{type:"uint256"},{type:"uint16"},{type:"uint16"},{type:"uint16"},{type:"uint8"}],outputs:[{type:"address"},{type:"address"}]},
  {type:"function",name:"PROMO_MIN_INITIAL_BUY_USD_E8",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
  {type:"function",name:"minimumPromoDevBuyWei",stateMutability:"view",inputs:[],outputs:[{type:"uint256"}]},
  {type:"function",name:"migrationFeeUsdE8ForIndex",stateMutability:"pure",inputs:[{name:"index",type:"uint256"}],outputs:[{type:"uint256"}]}
